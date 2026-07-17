@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanna Innovations | One Ecosystem. Endless Possibilities.</title>
+  <meta name="description" content="Sanna Innovations is a deep-tech enterprise delivering AI-driven solutions, scalable technology, and exceptional digital transformation for businesses worldwide.">
+  <meta name="keywords" content="Sanna Innovations, AI, technology solutions, digital transformation, enterprise software, cloud, innovation">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- Scroll Animations --- */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-scale.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .d1 { transition-delay: 0.1s !important; }
+    .d2 { transition-delay: 0.2s !important; }
+    .d3 { transition-delay: 0.3s !important; }
+    .d4 { transition-delay: 0.4s !important; }
+    .d5 { transition-delay: 0.5s !important; }
+    .d6 { transition-delay: 0.6s !important; }
+
+    /* --- Stats Bar --- */
+    .stats-bar {
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 50px 0;
+    }
+    .stats-bar-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+      padding: 0 4%;
+    }
+    .stat-divider {
+      border-right: 1px solid var(--color-border-light);
+    }
+    .stat-divider:last-child {
+      border-right: none;
+    }
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--color-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    /* --- Trust Marquee Strip --- */
+    .marquee-wrap {
+      overflow: hidden;
+      position: relative;
+      padding: 20px 0;
+      background: rgba(var(--color-primary-dark-rgb), 0.05);
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .marquee-wrap::before,
+    .marquee-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .marquee-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, var(--color-primary-light), transparent);
+    }
+    .marquee-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, var(--color-primary-light), transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 24px;
+      animation: marqueeScroll 30s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-charcoal);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      transition: var(--transition-fast);
+    }
+    .marquee-item:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      background: var(--color-white);
+    }
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      box-shadow: 0 0 8px var(--color-accent);
+    }
+
+    /* --- Ecosystem Services Grid --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .service-preview-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md);
+      padding: 35px;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--glass-shadow);
+    }
+    .service-preview-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--card-accent, var(--color-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-preview-card:hover::after {
+      transform: scaleX(1);
+    }
+    .service-preview-card:hover {
+      background: var(--color-white);
+      border-color: var(--color-accent);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(var(--color-primary-dark-rgb), 0.15);
+    }
+    .service-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      width: 55px;
+      height: 55px;
+      background: rgba(var(--color-primary-dark-rgb), 0.08);
+      color: var(--color-primary-dark);
+      border-radius: var(--border-radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+    .service-preview-card:hover .service-card-icon {
+      background: var(--color-accent);
+      color: var(--color-white);
+      transform: scale(1.1) rotate(-3deg);
+    }
+    .service-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 10px;
+    }
+    .service-card-desc {
+      font-size: 0.95rem;
+      color: var(--color-gray);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .service-card-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      letter-spacing: 0.02em;
+      transition: gap 0.3s ease;
+    }
+    .service-preview-card:hover .service-card-arrow {
+      gap: 10px;
+      color: var(--color-accent);
+    }
+
+    /* --- CTA Banner --- */
+    .cta-banner {
+      background: radial-gradient(circle at bottom left, var(--color-primary-light) 0%, #e2e4e8 100%);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 100px 0;
+    }
+    .cta-banner-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 4%;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .cta-banner-badge {
+      display: inline-flex;
+      background: var(--glass-bg-dark);
+      color: var(--color-white);
+      border: 1px solid var(--glass-border-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .cta-trust-grid {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 50px;
+    }
+    .cta-trust-item {
+      text-align: center;
+      min-width: 120px;
+    }
+    .cta-trust-value {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--color-accent);
+    }
+    .cta-trust-label {
+      font-size: 0.75rem;
+      color: var(--color-gray);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* --- Outlook Utilities --- */
+    .tag-container {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      color: var(--color-charcoal);
+      transition: var(--transition-fast);
+    }
+    .tag:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      background: var(--color-white);
+      transform: translateY(-2px);
+    }
+    .philosophy-box {
+      background: var(--glass-bg-dark);
+      border: 1px solid var(--glass-border-dark);
+      border-radius: var(--border-radius-md);
+      padding: 25px;
+      margin-top: 30px;
+    }
+    .philosophy-label {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--color-white);
+      opacity: 0.6;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .philosophy-text {
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-white);
+      line-height: 1.5;
+    }
+    .philosophy-text span {
+      color: var(--color-accent);
+      text-shadow: 0 0 10px rgba(228, 37, 37, 0.4);
+    }
+
+    /* Keyframes */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* --- Responsive overrides --- */
+    @media (max-width: 990px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 650px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-trust-grid {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PRE-LOADER -->
+  <div id="preloader">
+    <canvas id="preloader-canvas"></canvas>
+    <div id="preloader-text">Sanna <span>Innovations</span></div>
+  </div>
+
+  <!-- 2. GLOBAL STICKY STICKY NAVIGATION -->
+  <header class="header-nav">
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="sanna logo_golden_New.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="solutions.html" class="nav-link">Solutions</a></li>
+      <li><a href="astra.html" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa.html" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital.html" class="nav-link">Digital</a></li>
+      <li><a href="lab.html" class="nav-link">Lab</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="industries.html" class="nav-link">Industries</a></li>
+      <li><a href="solutions.html#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <!-- 3. HERO SECTION (THE CENTRAL HUB) -->
+  <section class="hero-wrapper">
+    <div class="container hero-grid">
+      <!-- LEFT COLUMN: Content -->
+      <div class="hero-text-content">
+        <span class="section-tag" style="color: var(--color-white); text-shadow: 0 0 10px rgba(255,255,255,0.3);">THE TECH ECOSYSTEM</span>
+        <h1 class="hero-headline">Innovating Businesses Through AI &amp; Scalable Technology: One Ecosystem. Endless Possibilities.</h1>
+        <p class="hero-subheadline">We build intelligent products and deliver exceptional digital solutions that create impact, sustainable growth, and long-term value for enterprises worldwide.</p>
+        
+        <div class="hero-ctas">
+          <a href="#ecosystem" class="btn btn-primary">
+            Explore our Ecosystem <i class="fa-solid fa-arrow-right btn-icon"></i>
+          </a>
+          <a href="solutions.html#contact" class="btn btn-secondary">
+            Speak with our Architects
+          </a>
+        </div>
+      </div>
+      
+      <!-- RIGHT COLUMN: Visual Canvas -->
+      <div class="hero-visual-content">
+        <canvas id="hero-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Gradient fade transition down to next light section -->
+    <div class="hero-fade-out"></div>
+  </section>
+
+  <!-- 4. OUR PROMISE SECTION (INTERACTIVE ACCORDION) -->
+  <section class="section light-section" id="promise">
+    <div class="container">
+      <div class="text-center animate-in">
+        <span class="section-tag">Value Proposition</span>
+        <h2 class="section-title">Our Promise to Partners</h2>
+        <p class="section-desc">We deliver high-end architectural robustness and strategic market alignment in every technological deployment.</p>
+      </div>
+
+      <div class="accordion" id="promise-accordion">
+        
+        <!-- Accordion Item 1 -->
+        <div class="accordion-item animate-in d1" id="promise-item-1">
+          <div class="accordion-header">
+            <div class="accordion-title-box">
+              <span class="accordion-icon-tag">01</span>
+              <span>AI-Driven Solutions</span>
+            </div>
+            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+          </div>
+          <div class="accordion-content">
+            <p>We embed artificial intelligence at the core of every solution — from predictive analytics and natural language processing to computer vision and autonomous decision-making systems. Our AI isn't a feature; it's the engine that transforms data into strategic advantage.</p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 2 -->
+        <div class="accordion-item animate-in d2" id="promise-item-2">
+          <div class="accordion-header">
+            <div class="accordion-title-box">
+              <span class="accordion-icon-tag">02</span>
+              <span>Scalable Technology Architecture</span>
+            </div>
+            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Built on cloud-native, microservices-based architecture with API-first design principles. Whether you're serving 100 users or 10 million, our platforms grow seamlessly with your ambition — zero re-architecture required. Horizontal scaling, auto-failover, and global CDN distribution are standard.</p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 3 -->
+        <div class="accordion-item animate-in d3" id="promise-item-3">
+          <div class="accordion-header">
+            <div class="accordion-title-box">
+              <span class="accordion-icon-tag">03</span>
+              <span>Measurable Results &amp; ROI</span>
+            </div>
+            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Every project is anchored to KPIs, dashboards, and transparent reporting. We define success metrics before the first line of code and track them continuously. Our clients report an average of 3.2x ROI within the first 18 months of deployment — and we hold ourselves accountable to that benchmark.</p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 4 -->
+        <div class="accordion-item animate-in d4" id="promise-item-4">
+          <div class="accordion-header">
+            <div class="accordion-title-box">
+              <span class="accordion-icon-tag">04</span>
+              <span>Long-Term Strategic Partnerships</span>
+            </div>
+            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+          </div>
+          <div class="accordion-content">
+            <p>We don't do project hand-offs — we build lasting relationships. Our dedicated client success teams are embedded with your organization, providing continuous optimization, quarterly business reviews, and proactive roadmap planning that aligns technology with your growth milestones.</p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 5 -->
+        <div class="accordion-item animate-in d5" id="promise-item-5">
+          <div class="accordion-header">
+            <div class="accordion-title-box">
+              <span class="accordion-icon-tag">05</span>
+              <span>Continuous Innovation</span>
+            </div>
+            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Our Innovation Lab (R&D division) operates at the frontier of AI, blockchain, quantum computing, and advanced algorithms. Every client engagement benefits from our research pipeline — new capabilities are continuously ported into production systems, keeping our clients perpetually ahead of the curve.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GLOBAL OUTLOOK PANEL -->
+  <section class="section dark-section" id="global-outlook">
+    <div class="container">
+      <div class="text-center animate-in">
+        <span class="section-tag">Global Vision &amp; Mission</span>
+        <h2 class="section-title">Impacting Global Operations</h2>
+        <p class="section-desc">Deploying digital infrastructures that power standard workflows and drive enterprise success worldwide.</p>
+      </div>
+
+      <div class="outlook-grid">
+        
+        <!-- Card 1: Our Vision -->
+        <div class="glass-panel outlook-card animate-left d1" id="outlook-vision">
+          <div class="outlook-accent-line"></div>
+          <div class="outlook-icon">
+            <i class="fa-solid fa-earth-americas"></i>
+          </div>
+          <div class="outlook-stat">1M+</div>
+          <h3 style="font-size: 1.5rem; margin-bottom: 15px; font-family: var(--font-heading);">Our Vision</h3>
+          <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px;">
+            To empower one million businesses across the globe with intelligent, AI-first technology solutions — transforming them from traditional enterprises into agile, data-driven organizations capable of thriving in any economic climate. We envision a world where technology is a universal equalizer.
+          </p>
+          <div class="tag-container">
+            <div class="tag"><i class="fa-solid fa-flag"></i> Built in India</div>
+            <div class="tag"><i class="fa-solid fa-globe"></i> Global Impact</div>
+            <div class="tag"><i class="fa-solid fa-robot"></i> AI-First</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Our Mission -->
+        <div class="glass-panel outlook-card animate-right d2" id="outlook-mission">
+          <div class="outlook-accent-line"></div>
+          <div class="outlook-icon">
+            <i class="fa-solid fa-chess-knight"></i>
+          </div>
+          <div class="outlook-stat">100%</div>
+          <h3 style="font-size: 1.5rem; margin-bottom: 15px; font-family: var(--font-heading);">Our Mission</h3>
+          <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.7;">
+            To deliver enterprise-grade technology solutions that are not just innovative in concept, but proven in practice. We bridge the gap between ambitious digital transformation goals and tangible, measurable business outcomes. Through our full-spectrum ecosystem, we are your single partner for every stage of your digital journey.
+          </p>
+          <div class="philosophy-box">
+            <div class="philosophy-label">Core Philosophy</div>
+            <div class="philosophy-text">
+              "We don't just build software. We build <span>competitive advantages</span> that outlast trends."
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. STATS BAR -->
+  <section class="stats-bar" id="stats">
+    <div class="stats-bar-inner">
+      <div class="stat-divider animate-scale d1">
+        <div class="stat-value" data-counter data-target="500" data-suffix="+">0+</div>
+        <div class="stat-label">Enterprise Clients</div>
+      </div>
+      <div class="stat-divider animate-scale d2">
+        <div class="stat-value" data-counter data-target="97" data-suffix="%">0%</div>
+        <div class="stat-label">Client Retention Rate</div>
+      </div>
+      <div class="stat-divider animate-scale d3">
+        <div class="stat-value" data-counter data-target="12" data-suffix="+">0+</div>
+        <div class="stat-label">Countries Served</div>
+      </div>
+      <div class="stat-divider animate-scale d4">
+        <div class="stat-value" data-counter data-target="200" data-suffix="+">0+</div>
+        <div class="stat-label">AI Models Deployed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TRUST / TECH MARQUEE STRIP -->
+  <div class="marquee-wrap animate-in" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="marquee-dot"></span>Artificial Intelligence</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Machine Learning</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Cloud Infrastructure</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Digital Transformation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Computer Vision</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Enterprise Software</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>IoT Systems</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Predictive Analytics</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>AES-256 Security</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>NLP &amp; LLMs</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Blockchain Solutions</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>DevOps &amp; CI/CD</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>API-First Architecture</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Zero-Trust Networks</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item"><span class="marquee-dot"></span>Artificial Intelligence</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Machine Learning</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Cloud Infrastructure</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Digital Transformation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Computer Vision</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Enterprise Software</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>IoT Systems</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Predictive Analytics</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>AES-256 Security</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>NLP &amp; LLMs</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Blockchain Solutions</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>DevOps &amp; CI/CD</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>API-First Architecture</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Zero-Trust Networks</div>
+    </div>
+  </div>
+
+  <!-- 8. ECOSYSTEM SERVICES GRID -->
+  <section class="section light-section" id="ecosystem">
+    <div class="container">
+      <div class="text-center animate-in">
+        <span class="section-tag">The Ecosystem</span>
+        <h2 class="section-title">Everything Your Business Needs to Grow</h2>
+        <p class="section-desc">Six specialized domains, one unified vision — delivering complete digital transformation from strategy to execution.</p>
+      </div>
+
+      <div class="services-grid">
+        
+        <!-- Service 1: Solutions -->
+        <a href="solutions.html" class="service-preview-card animate-in d1" style="--card-accent: var(--color-primary-dark);">
+          <div class="service-card-icon"><i class="fa-solid fa-gears"></i></div>
+          <div class="service-card-title">Technology Solutions</div>
+          <div class="service-card-desc">Custom software, web &amp; mobile apps, ERP systems, enterprise portals, and government-grade secure digital platforms.</div>
+          <div class="service-card-arrow">Explore Technology <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Service 2: Astra Suite -->
+        <a href="astra.html" class="service-preview-card animate-in d2" style="--card-accent: var(--color-accent);">
+          <div class="service-card-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="service-card-title">AI-Powered Suite — Astra</div>
+          <div class="service-card-desc">Astra Quant, Astra Flow &amp; Astra CRM — intelligent AI products for quantitative systems, content automation, and sales intelligence.</div>
+          <div class="service-card-arrow">Explore AI Suite <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Service 3: Hi Papa -->
+        <a href="hipapa.html" class="service-preview-card animate-in d3" style="--card-accent: var(--color-primary-dark);">
+          <div class="service-card-icon"><i class="fa-solid fa-cloud"></i></div>
+          <div class="service-card-title">Hi Papa Cloud</div>
+          <div class="service-card-desc">Enterprise-grade cloud hosting, SSD servers, SSL security, domain &amp; email, daily backups, and 24/7 technical support.</div>
+          <div class="service-card-arrow">Explore Cloud <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Service 4: Digital -->
+        <a href="digital.html" class="service-preview-card animate-in d4" style="--card-accent: var(--color-accent);">
+          <div class="service-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="service-card-title">Digital Growth</div>
+          <div class="service-card-desc">Branding, performance marketing, SEO, social media growth, and creative design — driving measurable digital presence.</div>
+          <div class="service-card-arrow">Explore Digital Growth <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Service 5: Lab -->
+        <a href="lab.html" class="service-preview-card animate-in d5" style="--card-accent: var(--color-primary-dark);">
+          <div class="service-card-icon"><i class="fa-solid fa-flask"></i></div>
+          <div class="service-card-title">Innovation Lab — R&amp;D</div>
+          <div class="service-card-desc">Frontier research in AI/ML, blockchain, advanced trading algorithms, and computer vision powering next-generation products.</div>
+          <div class="service-card-arrow">Explore Innovation Lab <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Service 6: Industries -->
+        <a href="industries.html" class="service-preview-card animate-in d6" style="--card-accent: var(--color-accent);">
+          <div class="service-card-icon"><i class="fa-solid fa-industry"></i></div>
+          <div class="service-card-title">Industries Served</div>
+          <div class="service-card-desc">Tailored solutions for manufacturing, healthcare, education, retail, government, startups, and more across 12+ countries.</div>
+          <div class="service-card-arrow">Explore Industries <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CTA BANNER -->
+  <section class="cta-banner" id="contact">
+    <div class="cta-banner-inner animate-in">
+      <span class="cta-banner-badge">🚀 Ready to Transform?</span>
+      <h2 class="section-title">Start Your <span style="color: var(--color-accent);">Digital Revolution</span> Today</h2>
+      <p class="section-desc" style="max-width: 600px; margin: 0 auto 30px auto; color: var(--color-gray);">
+        Join 500+ enterprises already powered by the Sanna Innovations ecosystem. Our architects are ready to understand your challenges and design your roadmap.
+      </p>
+      
+      <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
+        <a href="mailto:connect@sannainnovations.com" class="btn btn-primary">
+          Email Our Team <i class="fa-solid fa-envelope btn-icon"></i>
+        </a>
+        <a href="tel:+919876543210" class="btn btn-secondary">
+          Schedule a Call
+        </a>
+      </div>
+
+      <!-- Trust signals -->
+      <div class="cta-trust-grid">
+        <div class="cta-trust-item">
+          <div class="cta-trust-value">500+</div>
+          <div class="cta-trust-label">Enterprise Clients</div>
+        </div>
+        <div class="cta-trust-item" style="width: 1px; background: var(--color-border-light);"></div>
+        <div class="cta-trust-item">
+          <div class="cta-trust-value">97%</div>
+          <div class="cta-trust-label">Retention Rate</div>
+        </div>
+        <div class="cta-trust-item" style="width: 1px; background: var(--color-border-light);"></div>
+        <div class="cta-trust-item">
+          <div class="cta-trust-value">12+</div>
+          <div class="cta-trust-label">Countries</div>
+        </div>
+        <div class="cta-trust-item" style="width: 1px; background: var(--color-border-light);"></div>
+        <div class="cta-trust-item">
+          <div class="cta-trust-value">6wk</div>
+          <div class="cta-trust-label">MVP Launch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. PERSISTENT FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand Info -->
+        <div class="footer-brand animate-in">
+          <img src="sanna logo_golden_New.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+
+        <!-- Ecosystem Links -->
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions.html">Tech Solutions</a></li>
+            <li><a href="astra.html">Astra AI Suite</a></li>
+            <li><a href="hipapa.html">Hi Papa Cloud</a></li>
+            <li><a href="digital.html">Digital Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Innovation & Operations Links -->
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab.html">Innovation Lab</a></li>
+            <li><a href="services.html">Business Services</a></li>
+            <li><a href="industries.html">Industries Served</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Info -->
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 98765 43210</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>DLF CyberCity, Phase III, Gurugram, HR, India</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/global.js"></script>
+  <script src="js/canvas-animations.js"></script>
+</body>
+</html>
