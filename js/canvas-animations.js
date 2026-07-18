@@ -101,17 +101,17 @@ function initPreloaderCanvas() {
       ctx.beginPath();
       // Draw small golden nodes
       ctx.arc(projX, projY, 2.5 * scale, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(218, 165, 32, ${0.4 + (p.z + radius)/(radius*2) * 0.6})`; // Gold color
+      ctx.fillStyle = `rgba(169, 20, 20, ${0.4 + (p.z + radius)/(radius*2) * 0.6})`; // Crimson Red color
       ctx.fill();
     });
 
-    // 2. Draw a rotating "@" glyph in the center (3D Golden Sphere Center Core)
+    // 2. Draw a rotating "@" glyph in the center (3D Crimson Sphere Center Core)
     ctx.save();
     ctx.font = '700 36px Outfit';
-    ctx.fillStyle = '#b8860b'; // Dark Goldenrod
+    ctx.fillStyle = '#a91414'; // Sanna Corporate Red
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.shadowColor = 'rgba(218, 165, 32, 0.4)';
+    ctx.shadowColor = 'rgba(169, 20, 20, 0.4)';
     ctx.shadowBlur = 10;
     
     // Slight rocking animation for core
@@ -175,7 +175,7 @@ function initHeroCanvas() {
     x: 0,
     y: 0,
     radius: 40,
-    color: '#d4af37', // Metallic gold
+    color: '#a91414', // Sanna Corporate Red
     pulseRate: 0.02,
     pulseSize: 0,
     pulseMax: 20
@@ -250,12 +250,12 @@ function initHeroCanvas() {
     const w = canvas.width / window.devicePixelRatio;
     const h = canvas.height / window.devicePixelRatio;
     
-    // Clear with dark burgundy fade trail (creates beautiful neon ghosting effect)
-    ctx.fillStyle = '#d32f2f'; // Primary Dark Background
+    // Clear with white background
+    ctx.fillStyle = '#ffffff'; 
     ctx.fillRect(0, 0, w, h);
 
     // Apply grid lines for tech look
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+    ctx.strokeStyle = 'rgba(169, 20, 20, 0.05)';
     ctx.lineWidth = 1;
     const gridSize = 40;
     for (let x = 0; x < w; x += gridSize) {
@@ -319,7 +319,7 @@ function initHeroCanvas() {
         ctx.strokeStyle = `rgba(228, 37, 37, ${0.4 + node.hoverProgress * 0.4})`; // Bright glowing line
         ctx.lineWidth = 2.5;
       } else {
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+        ctx.strokeStyle = 'rgba(169, 20, 20, 0.12)';
         ctx.lineWidth = 1;
       }
       ctx.stroke();
@@ -349,8 +349,8 @@ function initHeroCanvas() {
       // Draw floating node
       ctx.beginPath();
       ctx.arc(node.x, node.y, node.radius + node.hoverProgress * 4, 0, Math.PI * 2);
-      ctx.fillStyle = node.hover ? '#e42525' : 'rgba(255, 255, 255, 0.9)'; // White node or glowing red
-      ctx.strokeStyle = node.hover ? '#ffffff' : 'rgba(255, 255, 255, 0.4)';
+      ctx.fillStyle = node.hover ? '#e42525' : '#1e1e22'; // Charcoal when not hovered, bright red when hovered
+      ctx.strokeStyle = node.hover ? '#ffffff' : 'rgba(169, 20, 20, 0.2)';
       ctx.lineWidth = 2;
       ctx.shadowColor = node.hover ? '#e42525' : 'transparent';
       ctx.shadowBlur = node.hover ? 15 : 0;
@@ -360,7 +360,7 @@ function initHeroCanvas() {
 
       // Render node labels
       ctx.font = `600 ${window.innerWidth > 768 ? '13px' : '10px'} Outfit`;
-      ctx.fillStyle = node.hover ? '#e42525' : 'rgba(255, 255, 255, 0.7)';
+      ctx.fillStyle = node.hover ? '#e42525' : '#1e1e22'; // Dark charcoal label when not hovered
       ctx.textAlign = 'center';
       
       // Label positioning offsets
@@ -457,8 +457,8 @@ function initLabMatrixCanvas() {
     const w = canvas.width / window.devicePixelRatio;
     const h = canvas.height / window.devicePixelRatio;
 
-    // Semi-transparent black to create trailing effect
-    ctx.fillStyle = 'rgba(211, 47, 47, 0.08)'; // Red background rain trail
+    // Semi-transparent white to create trailing effect on white canvas background
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)'; 
     ctx.fillRect(0, 0, w, h);
 
     ctx.font = `${fontSize}px monospace`;
@@ -470,14 +470,16 @@ function initLabMatrixCanvas() {
       const x = i * fontSize;
       const y = drops[i] * fontSize;
 
-      // Color variation: white for highlights, bright red and muted pinks for normal fall
+      // Color variation: crimson for highlights, bold black for accent, and muted red/gray for trail
       const randomVal = Math.random();
       if (randomVal > 0.98) {
-        ctx.fillStyle = '#ffffff'; // White highlight character
+        ctx.fillStyle = '#e42525'; // Crimson Red highlight character
       } else if (randomVal > 0.85) {
-        ctx.fillStyle = '#e42525'; // Bright Red accent
+        ctx.fillStyle = '#1e1e22'; // Charcoal Black accent
+      } else if (randomVal > 0.60) {
+        ctx.fillStyle = 'rgba(169, 20, 20, 0.2)'; // Muted Crimson Red
       } else {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.12)'; // Muted white
+        ctx.fillStyle = 'rgba(30, 30, 34, 0.15)'; // Muted charcoal gray
       }
 
       ctx.fillText(char, x, y);

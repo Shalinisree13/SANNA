@@ -74,16 +74,12 @@
       pointer-events: none;
     }
     .astra-logo-mark {
-      width: 80px; height: 80px;
+      width: 90px; height: 90px;
       margin: 0 auto 1.5rem;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #b8860b, var(--color-primary-dark) 50%, var(--color-dark-bg) 100%);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.2rem;
-      color: var(--color-white);
+      display: block;
       box-shadow: 0 0 30px rgba(var(--color-primary-dark-rgb),0.4);
-      font-family: var(--font-heading);
-      font-weight: 800;
+      object-fit: contain;
     }
     
     /* Product cards visual areas */
@@ -245,7 +241,7 @@
   <header class="header-nav">
     <div class="logo-container">
       <a href="index.html">
-        <img src="sanna logo_golden_New.png" alt="Sanna Innovations Logo" class="logo-img">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
       </a>
     </div>
     <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
@@ -262,13 +258,16 @@
       <li><a href="lab.html" class="nav-link">Lab</a></li>
       <li><a href="services.html" class="nav-link">Services</a></li>
       <li><a href="industries.html" class="nav-link">Industries</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
       <li><a href="solutions.html#contact" class="nav-cta">Architects</a></li>
     </ul>
   </header>
 
   <!-- HERO -->
   <header class="ai-hero" aria-label="AI-Powered Suite — Astra">
-    <div class="astra-logo-mark" aria-hidden="true">@</div>
+    <img src="astra_logo_cropped.png" alt="Astra Suite Logo" class="astra-logo-mark">
     <span class="section-tag animate-in">🧠 AI-Powered Suite</span>
     <h1 class="animate-in d1" style="margin-top:1rem;">
       Meet <span style="color: var(--color-accent);">Astra</span><br />Intelligence at Scale
@@ -283,27 +282,12 @@
   <main>
     <section class="section light-section">
       <div class="container">
-        <div class="grid-3" style="gap:2.5rem; display: grid; grid-template-columns: repeat(3, 1fr);">
+        <div style="gap:2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
 
           <!-- Astra Quant -->
           <article class="glass-panel product-card animate-in d1" id="astra-quant" style="display: flex; flex-direction: column;">
-            <div class="product-card-visual quant-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden;">
-              <div class="chart-lines">
-                <div class="chart-bar-group">
-                  <div class="chart-bar" style="height:30%;animation-delay:0s;"></div>
-                  <div class="chart-bar" style="height:65%;animation-delay:0.2s;"></div>
-                  <div class="chart-bar" style="height:45%;animation-delay:0.4s;"></div>
-                  <div class="chart-bar" style="height:80%;animation-delay:0.6s;"></div>
-                  <div class="chart-bar" style="height:55%;animation-delay:0.8s;"></div>
-                  <div class="chart-bar" style="height:90%;animation-delay:1s;background:linear-gradient(to top,var(--color-primary-dark),var(--color-accent));"></div>
-                  <div class="chart-bar" style="height:70%;animation-delay:1.2s;"></div>
-                  <div class="chart-bar" style="height:85%;animation-delay:1.4s;"></div>
-                  <div class="chart-bar" style="height:60%;animation-delay:1.6s;"></div>
-                  <div class="chart-bar" style="height:95%;animation-delay:1.8s;background:linear-gradient(to top,var(--color-primary-dark),var(--color-accent));"></div>
-                  <div class="chart-bar" style="height:75%;animation-delay:2s;"></div>
-                  <div class="chart-bar" style="height:40%;animation-delay:2.2s;"></div>
-                </div>
-              </div>
+            <div class="product-card-visual quant-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_quant_logo_trans.png" alt="Astra Quant Logo" style="height: 110px; width: auto; object-fit: contain;">
             </div>
             <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
@@ -311,7 +295,7 @@
                   <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
                   <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra Quant™</div>
                 </div>
-                <span class="tag" style="background: rgba(228,37,37,0.1); color: var(--color-accent); border-color: rgba(228,37,37,0.2);">Quantitative AI</span>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Quantitative AI</span>
               </div>
               <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
                 An AI-driven quantitative intelligence system utilizing deep learning, predictive analytics, and multi-factor modelling to power data-driven decision making at enterprise speed.
@@ -330,20 +314,8 @@
 
           <!-- Astra Flow -->
           <article class="glass-panel product-card animate-in d2" id="astra-flow" style="display: flex; flex-direction: column;">
-            <div class="product-card-visual flow-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden;">
-              <div class="flow-animation">
-                <div style="font-family:var(--font-heading);font-size:0.65rem;letter-spacing:0.2em;color:var(--color-primary-dark);margin-bottom:0.75rem;text-transform:uppercase;font-weight:700;">Content Engine — Live</div>
-                <div class="flow-nodes">
-                  <div class="flow-node">📝 Blog Post</div>
-                  <div class="flow-node">📧 Email Copy</div>
-                  <div class="flow-node">📱 Social Post</div>
-                </div>
-                <div style="margin:0.5rem 0;text-align:center;color:var(--color-accent);font-size:0.75rem;font-weight:700;">↓ AI Generation ↓</div>
-                <div class="flow-nodes">
-                  <div class="flow-node" style="animation-delay:0.9s;">制造 Scheduled</div>
-                  <div class="flow-node" style="animation-delay:1.2s;color:var(--color-primary-dark);border-color:var(--color-border-light);">📊 Analytics</div>
-                </div>
-              </div>
+            <div class="product-card-visual flow-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_flow_logo_trans.png" alt="Astra Flow Logo" style="height: 110px; width: auto; object-fit: contain;">
             </div>
             <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
@@ -351,7 +323,7 @@
                   <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
                   <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra Flow™</div>
                 </div>
-                <span class="tag" style="background: rgba(112,4,4,0.1); color: var(--color-primary-dark); border-color: rgba(112,4,4,0.2);">Content AI</span>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Content AI</span>
               </div>
               <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
                 A 24/7 AI content-generation engine that creates, optimizes, and auto-publishes high-quality, brand-consistent content across every digital channel at scale.
@@ -370,13 +342,8 @@
 
           <!-- Astra CRM -->
           <article class="glass-panel product-card animate-in d3" id="astra-crm" style="display: flex; flex-direction: column;">
-            <div class="product-card-visual crm-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden;">
-              <div class="crm-chat">
-                <div style="font-family:var(--font-heading);font-size:0.65rem;letter-spacing:0.2em;color:var(--color-primary-dark);margin-bottom:0.4rem;text-transform:uppercase;font-weight:700;">Astra CRM Intelligence</div>
-                <div class="chat-bubble chat-bot">👋 Intent detected: visit pricing 3× today. Churn risk: Low.</div>
-                <div class="chat-bubble chat-user">Suggested response?</div>
-                <div class="chat-bubble chat-bot">🎯 Pitch: Personalized demo + 15% discount.</div>
-              </div>
+            <div class="product-card-visual crm-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_crm_logo_trans.png" alt="Astra CRM Logo" style="height: 110px; width: auto; object-fit: contain;">
             </div>
             <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
@@ -384,7 +351,7 @@
                   <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
                   <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra CRM™</div>
                 </div>
-                <span class="tag" style="background: rgba(112,4,4,0.1); color: var(--color-primary-dark); border-color: rgba(112,4,4,0.2);">Sales AI</span>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Sales AI</span>
               </div>
               <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
                 A conversational sales intelligence engine that combines behavioral AI, predictive churn detection, and real-time coaching to turn every rep into a top performer.
@@ -398,6 +365,34 @@
                 <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Revenue forecasting with 93%+ accuracy</div>
               </div>
               <a href="solutions.html#contact" class="btn btn-primary w-full" style="justify-content:center;">Request Astra CRM Demo</a>
+            </div>
+          </article>
+
+          <!-- Astra Ads -->
+          <article class="glass-panel product-card animate-in d4" id="astra-ads" style="display: flex; flex-direction: column;">
+            <div class="product-card-visual ads-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_ads_logo_trans.png" alt="Astra Ads Logo" style="height: 110px; width: auto; object-fit: contain;">
+            </div>
+            <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <div>
+                  <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
+                  <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra Ads™</div>
+                </div>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Advertising AI</span>
+              </div>
+              <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
+                An automated advertising management suite designed to continuously optimize ad spend, bids, and creatives across multiple platforms to drive maximum lead volume and conversion.
+              </p>
+              <div class="product-feature-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 25px;">
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Auto ad copy and creative variation engine</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Multi-channel budget sync (Meta, Google)</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Automated bidding adjustments based on ROI</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Lookalike &amp; custom audience discovery</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Real-time attribution &amp; performance metrics</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Anomaly detection &amp; budget safeguarding</div>
+              </div>
+              <a href="solutions.html#contact" class="btn btn-primary w-full" style="justify-content:center;">Request Astra Ads Demo</a>
             </div>
           </article>
 
@@ -420,17 +415,18 @@
                 <th>Astra Quant™</th>
                 <th>Astra Flow™</th>
                 <th>Astra CRM™</th>
+                <th>Astra Ads™</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Real-time AI Processing</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
-              <tr><td>Deep Learning Models</td><td><span class="c-check">✓ Advanced</span></td><td><span class="c-check">✓ GPT-based</span></td><td><span class="c-check">✓ Behavioral</span></td></tr>
-              <tr><td>Automated Scheduling</td><td><span class="c-cross">—</span></td><td><span class="c-check">✓ Multi-channel</span></td><td><span class="c-check">✓ Follow-ups</span></td></tr>
-              <tr><td>Predictive Analytics</td><td><span class="c-check">✓ Primary</span></td><td><span class="c-check">✓ SEO/Perf</span></td><td><span class="c-check">✓ Churn/Revenue</span></td></tr>
-              <tr><td>API Integration</td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td></tr>
-              <tr><td>White-label Available</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
-              <tr><td>On-premise Deployment</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td><td><span class="c-check">✓ Yes</span></td></tr>
-              <tr><td>24/7 AI Availability</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+              <tr><td>Real-time AI Processing</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+              <tr><td>Deep Learning Models</td><td><span class="c-check">✓ Advanced</span></td><td><span class="c-check">✓ GPT-based</span></td><td><span class="c-check">✓ Behavioral</span></td><td><span class="c-check">✓ Deep Learning</span></td></tr>
+              <tr><td>Automated Scheduling</td><td><span class="c-cross">—</span></td><td><span class="c-check">✓ Multi-channel</span></td><td><span class="c-check">✓ Follow-ups</span></td><td><span class="c-check">✓ Ads Budget Sync</span></td></tr>
+              <tr><td>Predictive Analytics</td><td><span class="c-check">✓ Primary</span></td><td><span class="c-check">✓ SEO/Perf</span></td><td><span class="c-check">✓ Churn/Revenue</span></td><td><span class="c-check">✓ Bid/ROI Optimization</span></td></tr>
+              <tr><td>API Integration</td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td></tr>
+              <tr><td>White-label Available</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+              <tr><td>On-premise Deployment</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td></tr>
+              <tr><td>24/7 AI Availability</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -443,7 +439,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="sanna logo_golden_New.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
           <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
         </div>
         <div class="footer-col">
@@ -496,6 +492,8 @@
   </div>
 
   <!-- Scripts -->
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
   <script src="js/global.js"></script>
   <script src="js/canvas-animations.js"></script>
 </body>

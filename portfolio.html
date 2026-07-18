@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Sanna Innovations</title>
+  <meta name="description" content="Explore our portfolio of enterprise software, AI platforms, web applications, and digital transformation projects.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .portfolio-hero {
+      background: radial-gradient(circle at bottom, var(--color-white) 0%, #fffcfc 100%);
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 120px 0 70px; text-align: center;
+    }
+    .portfolio-hero h1 { font-family: var(--font-heading); font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 800; color: var(--color-charcoal); margin-bottom: 16px; }
+    .portfolio-hero p { color: var(--color-gray); font-size: 1.05rem; max-width: 560px; margin: 0 auto 32px; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 30px 0 0; }
+    .filter-btn { padding: 8px 20px; border-radius: 50px; font-size: 0.83rem; font-weight: 700; border: 1px solid var(--color-border-light); background: transparent; color: var(--color-charcoal); cursor: pointer; transition: all 0.25s ease; }
+    .filter-btn.active, .filter-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+
+    /* Portfolio Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .portfolio-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+    .portfolio-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(var(--color-primary-dark-rgb),0.15); border-color: var(--color-accent); }
+    .portfolio-card.featured { grid-column: span 2; }
+
+    .p-card-visual {
+      height: 220px;
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, rgba(228,37,37,0.15) 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; opacity: 0.45;
+    }
+    .portfolio-card.featured .p-card-visual { height: 280px; font-size: 4rem; }
+    .p-card-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; opacity: 1; }
+
+    .p-featured-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--color-accent); color: #fff;
+      padding: 4px 12px; border-radius: 50px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .p-cat-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px; border-radius: 50px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+
+    .p-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .p-card-client { font-size: 0.78rem; color: var(--color-gray); margin-bottom: 8px; letter-spacing: 0.02em; }
+    .p-card-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); margin-bottom: 10px; line-height: 1.35; }
+    .portfolio-card.featured .p-card-title { font-size: 1.3rem; }
+    .p-card-desc { font-size: 0.88rem; color: var(--color-gray); line-height: 1.65; flex: 1; margin-bottom: 16px; }
+    .p-tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--color-border-light); }
+    .p-tech-tag { background: rgba(var(--color-primary-dark-rgb),0.06); border: 1px solid rgba(var(--color-primary-dark-rgb),0.1); border-radius: 4px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; color: var(--color-primary-dark); }
+
+    .p-card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: var(--color-accent);
+      text-decoration: none; margin-top: 14px; transition: gap 0.25s;
+    }
+    .p-card-link:hover { gap: 10px; }
+
+    .empty-state { grid-column: 1/-1; text-align: center; padding: 80px 20px; color: var(--color-gray); }
+    .empty-state i { font-size: 3rem; margin-bottom: 16px; color: var(--color-border-light); display: block; }
+
+    @media (max-width: 990px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } .portfolio-card.featured { grid-column: span 1; } }
+    @media (max-width: 650px) { .portfolio-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="header-nav">
+    <div class="logo-container">
+      <a href="index.html"><img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img"></a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="solutions.html" class="nav-link">Solutions</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+      <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+      <li><a href="solutions.html#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <section class="portfolio-hero">
+    <div class="container">
+      <span class="section-tag">Our Work</span>
+      <h1>Portfolio</h1>
+      <p>A curated showcase of enterprise platforms, AI products, and digital transformation projects we've built for clients worldwide.</p>
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-cat="all">All Projects</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light-section">
+    <div class="container">
+      <div class="portfolio-grid" id="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner" id="contact">
+    <div class="cta-banner-inner animate-in">
+      <span class="cta-banner-badge">🚀 Have a Project in Mind?</span>
+      <h2 class="section-title">Let's Build Something <span style="color:var(--color-accent)">Extraordinary</span></h2>
+      <p class="section-desc" style="max-width:560px;margin:0 auto 30px;color:var(--color-gray);">From concept to deployment, our team of architects and engineers will turn your vision into a product that performs.</p>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;">
+        <a href="mailto:connect@sannainnovations.com" class="btn btn-primary">Start a Project <i class="fa-solid fa-arrow-right btn-icon"></i></a>
+        <a href="case-studies.html" class="btn btn-secondary">View Case Studies</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="sanna_logo_new_trans.png" alt="Sanna Logo" class="footer-logo"><p class="footer-tagline">Sanna Innovations — Delivering Reality...</p></div>
+        <div class="footer-col"><h4>Explore</h4><ul class="footer-links"><li><a href="blog.html">Blog</a></li><li><a href="case-studies.html">Case Studies</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><div class="footer-contact-info"><div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>connect@sannainnovations.com</span></div></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Sanna Innovations. All Rights Reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script>
+    const catEmojis = { 'AI / FinTech': '🤖', 'Healthcare / SaaS': '🏥', 'E-commerce': '🛍️', 'EdTech / SaaS': '📚', 'GovTech': '🏛️', 'Enterprise / ERP': '⚙️' };
+
+    function renderGrid(cat) {
+      const list = cat === 'all' ? SannaCMS.portfolio.list() : SannaCMS.portfolio.list().filter(p => p.category === cat);
+      const grid = document.getElementById('portfolio-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-layer-group"></i><p>No projects found.</p></div>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => `
+        <article class="portfolio-card ${p.featured ? 'featured' : ''} animate-in">
+          <div class="p-card-visual">
+            ${p.image ? `<img src="${p.image}" alt="${p.title}">` : (catEmojis[p.category] || '💻')}
+            ${p.featured ? '<span class="p-featured-badge">⭐ Featured</span>' : ''}
+            ${p.category ? `<span class="p-cat-badge">${p.category}</span>` : ''}
+          </div>
+          <div class="p-card-body">
+            ${p.client ? `<div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;font-size:0.7rem;"></i>${p.client}</div>` : ''}
+            <h2 class="p-card-title">${p.title}</h2>
+            <p class="p-card-desc">${p.description}</p>
+            ${p.techStack && p.techStack.length ? `
+              <div class="p-tech-stack">
+                ${p.techStack.slice(0,5).map(t => `<span class="p-tech-tag">${t}</span>`).join('')}
+                ${p.techStack.length > 5 ? `<span class="p-tech-tag">+${p.techStack.length-5} more</span>` : ''}
+              </div>` : ''}
+            ${p.liveUrl && p.liveUrl !== '#' ? `<a href="${p.liveUrl}" class="p-card-link" target="_blank">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+          </div>
+        </article>`).join('');
+    }
+
+    function buildFilters() {
+      const bar = document.getElementById('filter-bar');
+      const cats = SannaCMS.portfolio.categories();
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn'; btn.textContent = cat; btn.dataset.cat = cat;
+        btn.addEventListener('click', () => {
+          bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+          renderGrid(cat);
+        });
+        bar.appendChild(btn);
+      });
+      bar.querySelector('[data-cat="all"]').addEventListener('click', () => {
+        bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+        renderGrid('all');
+      });
+    }
+
+    buildFilters();
+    renderGrid('all');
+  </script>
+</body>
+</html>

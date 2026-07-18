@@ -33,14 +33,14 @@
   };
   NNode.prototype.draw = function () {
     var pulse = 0.55 + 0.45 * Math.sin(t * 2.5 + this.phase);
-    var color = this.type === 'burgundy' ? ('rgba(211,47,47,' + (0.7 * pulse) + ')')
-                                         : ('rgba(228,37,37,'  + (0.5 * pulse) + ')');
+    var color = this.type === 'burgundy' ? ('rgba(169,20,20,' + (0.7 * pulse) + ')')
+                                         : ('rgba(200,16,46,'  + (0.5 * pulse) + ')');
     ctx.save();
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.r * (0.8 + 0.2 * pulse), 0, Math.PI * 2);
     ctx.fillStyle   = color;
     ctx.shadowBlur  = 10 * pulse;
-    ctx.shadowColor = this.type === 'burgundy' ? '#d32f2f' : '#e42525';
+    ctx.shadowColor = this.type === 'burgundy' ? '#a91414' : '#c8102e';
     ctx.fill();
     ctx.restore();
   };
@@ -64,8 +64,8 @@
         if (d < MAX_DIST) {
           var alpha = (1 - d / MAX_DIST) * 0.28;
           var grd   = ctx.createLinearGradient(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y);
-          grd.addColorStop(0, 'rgba(211, 47, 47,' + alpha + ')');
-          grd.addColorStop(1, 'rgba(228, 37, 37,'  + (alpha * 0.5) + ')');
+          grd.addColorStop(0, 'rgba(169, 20, 20,' + alpha + ')');
+          grd.addColorStop(1, 'rgba(200, 16, 46,'  + (alpha * 0.5) + ')');
           ctx.beginPath();
           ctx.moveTo(nodes[i].x, nodes[i].y);
           ctx.lineTo(nodes[j].x, nodes[j].y);
