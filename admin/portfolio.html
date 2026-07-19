@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Sanna CMS</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="../sanna_logo_new_trans.png" alt="Sanna Logo">
+      <div class="sidebar-brand-text">Sanna CMS<span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a href="index.html" class="sidebar-nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="../index.html" class="sidebar-nav-item" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+      <div class="nav-section-label">Content</div>
+      <a href="seo.html" class="sidebar-nav-item"><i class="fa-solid fa-magnifying-glass-chart"></i> SEO Manager</a>
+      <a href="blogs.html" class="sidebar-nav-item"><i class="fa-solid fa-newspaper"></i> Blog Posts</a>
+      <a href="testimonials.html" class="sidebar-nav-item"><i class="fa-solid fa-comment-dots"></i> Testimonials</a>
+      <a href="case-studies.html" class="sidebar-nav-item"><i class="fa-solid fa-briefcase"></i> Case Studies</a>
+      <a href="portfolio.html" class="sidebar-nav-item active"><i class="fa-solid fa-layer-group"></i> Portfolio</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <span class="admin-header-title">Portfolio</span>
+      <div class="admin-header-actions">
+        <a href="../portfolio.html" class="view-site-link" target="_blank"><i class="fa-solid fa-eye"></i> View Portfolio</a>
+        <button class="header-btn primary" id="new-btn"><i class="fa-solid fa-plus"></i> Add Project</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="section-hdr">
+        <div class="section-hdr-text">
+          <h1>Portfolio Projects</h1>
+          <p>Manage your featured work and project showcase. Control categories, tech stacks, and featured status.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <span class="table-title">All Projects</span>
+          <div class="table-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Search projects...">
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Category</th>
+              <th>Client</th>
+              <th>Tech Stack</th>
+              <th>Featured</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Form Modal -->
+<div class="modal-overlay" id="form-modal">
+  <div class="modal-panel" style="max-width: 800px;">
+    <div class="modal-head">
+      <span class="modal-title" id="modal-title-text">Add Portfolio Project</span>
+      <button class="modal-close" id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="item-id">
+      <div class="form-grid">
+        <div class="field full">
+          <label>Project Title *</label>
+          <input type="text" id="f-title" placeholder="e.g. Astra Quant — AI Trading Intelligence Platform">
+        </div>
+        <div class="field">
+          <label>Category *</label>
+          <input type="text" id="f-category" list="category-list" placeholder="e.g. AI / FinTech">
+          <datalist id="category-list"></datalist>
+        </div>
+        <div class="field">
+          <label>Client</label>
+          <input type="text" id="f-client" placeholder="e.g. Internal Product or Client Name">
+        </div>
+        <div class="field full">
+          <label>Description *</label>
+          <textarea id="f-desc" rows="4" placeholder="Describe the project — what it does, what problem it solves, and the impact delivered."></textarea>
+        </div>
+        <div class="field full">
+          <label>Tech Stack (press Enter or comma)</label>
+          <div class="tags-input-wrap" id="tags-wrap">
+            <input type="text" class="tag-actual-input" id="tags-input" placeholder="e.g. React, Node.js, PostgreSQL">
+          </div>
+          <input type="hidden" id="f-tech">
+        </div>
+        <div class="field full">
+          <label>Project Image URL (optional)</label>
+          <input type="url" id="f-image" placeholder="https://... (leave blank to use gradient placeholder)">
+        </div>
+        <div class="field full">
+          <label>Live URL (optional)</label>
+          <input type="url" id="f-url" placeholder="https://... (project link or relevant page)">
+        </div>
+        <div class="field full">
+          <div class="toggle-field">
+            <label class="toggle-switch">
+              <input type="checkbox" id="f-featured">
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="toggle-label">Mark as Featured project</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="save-btn"><i class="fa-solid fa-floppy-disk"></i> Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title">Delete Project?</div>
+    <div class="confirm-desc">This will permanently remove this portfolio item.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm-delete">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast-container" id="toast-container"></div>
+
+<script src="../js/cms-data.js"></script>
+<script>
+  if (!SannaCMS.auth.isLoggedIn()) window.location.href = 'index.html';
+  document.getElementById('logout-btn').addEventListener('click', () => { SannaCMS.auth.logout(); window.location.href = 'index.html'; });
+
+  let tags = [], deleteTargetId = null;
+
+  function showToast(msg, type = 'success') {
+    const icons = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+    const t = document.createElement('div'); t.className = `toast ${type}`;
+    t.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span class="toast-text">${msg}</span>`;
+    document.getElementById('toast-container').appendChild(t);
+    setTimeout(() => { t.style.animation = 'toastOut 0.3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3500);
+  }
+
+  // Tags
+  function renderTags() {
+    const wrap = document.getElementById('tags-wrap');
+    const input = document.getElementById('tags-input');
+    wrap.querySelectorAll('.tag-chip').forEach(el => el.remove());
+    tags.forEach((tag, i) => {
+      const chip = document.createElement('div'); chip.className = 'tag-chip';
+      chip.innerHTML = `${tag} <button onclick="removeTag(${i})"><i class="fa-solid fa-xmark"></i></button>`;
+      wrap.insertBefore(chip, input);
+    });
+    document.getElementById('f-tech').value = JSON.stringify(tags);
+  }
+  window.removeTag = (i) => { tags.splice(i, 1); renderTags(); };
+  document.getElementById('tags-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault(); const val = e.target.value.trim().replace(/,$/, '');
+      if (val && !tags.includes(val)) { tags.push(val); renderTags(); } e.target.value = '';
+    }
+  });
+  document.getElementById('tags-wrap').addEventListener('click', () => document.getElementById('tags-input').focus());
+
+  // Table
+  function renderTable(filter = '') {
+    const tbody = document.getElementById('table-body');
+    let list = SannaCMS.portfolio.list();
+    if (filter) list = list.filter(p => p.title.toLowerCase().includes(filter) || (p.category||'').toLowerCase().includes(filter) || (p.client||'').toLowerCase().includes(filter));
+    // Update datalist
+    const dl = document.getElementById('category-list');
+    dl.innerHTML = SannaCMS.portfolio.categories().map(c => `<option value="${c}">`).join('');
+    if (!list.length) {
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="6"><i class="fa-solid fa-layer-group" style="font-size:2rem;margin-bottom:12px;display:block;color:var(--admin-text-dim)"></i>No portfolio projects yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(p => `
+      <tr>
+        <td>
+          ${p.image ? `<img src="${p.image}" style="width:48px;height:36px;object-fit:cover;border-radius:6px;border:1px solid var(--admin-border);margin-bottom:4px;display:block;">` : `<div style="width:48px;height:36px;border-radius:6px;background:var(--admin-accent-glow);border:1px solid rgba(228,37,37,0.2);margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--admin-accent);"><i class="fa-solid fa-image"></i></div>`}
+          <strong>${p.title}</strong>
+        </td>
+        <td>${p.category ? `<span class="badge badge-accent">${p.category}</span>` : '—'}</td>
+        <td style="font-size:0.85rem;color:var(--admin-text-muted);">${p.client || '—'}</td>
+        <td><div class="tag-list">${(p.techStack||[]).slice(0,3).map(t => `<span class="tag-item">${t}</span>`).join('')}${(p.techStack||[]).length > 3 ? `<span class="tag-item">+${p.techStack.length - 3}</span>` : ''}</div></td>
+        <td>${p.featured ? '<span class="badge badge-gold"><i class="fa-solid fa-star"></i> Featured</span>' : '<span class="badge badge-draft">Standard</span>'}</td>
+        <td><div class="row-actions">
+          <button class="action-btn" title="Edit" onclick="openEdit('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+          <button class="action-btn danger" title="Delete" onclick="confirmDelete('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+        </div></td>
+      </tr>`).join('');
+  }
+
+  function openModal() { document.getElementById('form-modal').classList.add('open'); }
+  function closeModal() { document.getElementById('form-modal').classList.remove('open'); resetForm(); }
+  function resetForm() {
+    ['item-id','f-title','f-category','f-client','f-desc','f-image','f-url'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('f-featured').checked = false;
+    tags = []; renderTags();
+    document.getElementById('modal-title-text').textContent = 'Add Portfolio Project';
+  }
+
+  document.getElementById('new-btn').addEventListener('click', () => { resetForm(); openModal(); });
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('cancel-btn').addEventListener('click', closeModal);
+  document.getElementById('form-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+  window.openEdit = function(id) {
+    const p = SannaCMS.portfolio.get(id);
+    if (!p) return;
+    document.getElementById('item-id').value = p.id;
+    document.getElementById('f-title').value = p.title || '';
+    document.getElementById('f-category').value = p.category || '';
+    document.getElementById('f-client').value = p.client || '';
+    document.getElementById('f-desc').value = p.description || '';
+    document.getElementById('f-image').value = p.image || '';
+    document.getElementById('f-url').value = p.liveUrl || '';
+    document.getElementById('f-featured').checked = !!p.featured;
+    tags = Array.isArray(p.techStack) ? [...p.techStack] : []; renderTags();
+    document.getElementById('modal-title-text').textContent = 'Edit Portfolio Project';
+    openModal();
+  };
+
+  document.getElementById('save-btn').addEventListener('click', () => {
+    const title = document.getElementById('f-title').value.trim();
+    const category = document.getElementById('f-category').value.trim();
+    const desc = document.getElementById('f-desc').value.trim();
+    if (!title || !category || !desc) { showToast('Title, category, and description are required.', 'error'); return; }
+    const data = {
+      title, category,
+      client: document.getElementById('f-client').value.trim(),
+      description: desc,
+      image: document.getElementById('f-image').value.trim(),
+      liveUrl: document.getElementById('f-url').value.trim(),
+      featured: document.getElementById('f-featured').checked,
+      techStack: JSON.parse(document.getElementById('f-tech').value || '[]'),
+    };
+    const id = document.getElementById('item-id').value;
+    if (id) { SannaCMS.portfolio.update(id, data); showToast('Project updated!', 'success'); }
+    else { SannaCMS.portfolio.create(data); showToast('Project added!', 'success'); }
+    closeModal(); renderTable(document.getElementById('search-input').value.toLowerCase());
+  });
+
+  window.confirmDelete = (id) => { deleteTargetId = id; document.getElementById('confirm-overlay').classList.add('open'); };
+  document.getElementById('confirm-cancel').addEventListener('click', () => { document.getElementById('confirm-overlay').classList.remove('open'); deleteTargetId = null; });
+  document.getElementById('confirm-delete').addEventListener('click', () => {
+    if (deleteTargetId) { SannaCMS.portfolio.delete(deleteTargetId); showToast('Deleted.', 'error'); renderTable(); }
+    document.getElementById('confirm-overlay').classList.remove('open'); deleteTargetId = null;
+  });
+
+  document.getElementById('search-input').addEventListener('input', (e) => renderTable(e.target.value.toLowerCase()));
+  renderTable();
+</script>
+</body>
+</html>
