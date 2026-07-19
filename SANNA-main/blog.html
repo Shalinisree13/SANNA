@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights & Blog | Sanna Innovations</title>
+  <meta name="description" content="Expert insights, industry trends, AI research, and technology deep-dives from the Sanna Innovations team.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .blog-hero {
+      background: var(--glass-bg-dark);
+      border-bottom: 1px solid var(--glass-border-dark);
+      padding: 120px 0 70px;
+      text-align: center;
+    }
+    .blog-hero h1 { font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; color: var(--color-white); margin-bottom: 16px; }
+    .blog-hero p { color: rgba(255,255,255,0.6); font-size: 1.05rem; max-width: 560px; margin: 0 auto 32px; }
+
+    /* Filter Tabs */
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 30px 0 0; }
+    .filter-btn {
+      padding: 8px 20px; border-radius: 50px; font-size: 0.83rem; font-weight: 700;
+      border: 1px solid var(--glass-border-dark); background: transparent; color: rgba(255,255,255,0.6);
+      cursor: pointer; transition: all 0.25s ease; letter-spacing: 0.03em;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+
+    /* Blog Grid */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 50px;
+    }
+    .blog-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(var(--color-primary-dark-rgb), 0.12); border-color: var(--color-accent); }
+    .blog-cover {
+      height: 200px;
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, #2d3748 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .blog-cover-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; opacity: 0.3;
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, rgba(var(--color-accent-rgb, 228,37,37), 0.3) 100%);
+    }
+    .blog-cat-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--color-accent); color: var(--color-white);
+      padding: 4px 12px; border-radius: 50px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .blog-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .blog-meta { display: flex; align-items: center; gap: 16px; font-size: 0.78rem; color: var(--color-gray); margin-bottom: 12px; }
+    .blog-meta i { color: var(--color-accent); }
+    .blog-card-title { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--color-charcoal); margin-bottom: 10px; line-height: 1.4; }
+    .blog-card-excerpt { font-size: 0.9rem; color: var(--color-gray); line-height: 1.65; flex: 1; margin-bottom: 20px; }
+    .blog-card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.88rem; font-weight: 700; color: var(--color-accent);
+      text-decoration: none; transition: gap 0.25s ease;
+      border-top: 1px solid var(--color-border-light); padding-top: 16px; margin-top: auto;
+    }
+    .blog-card-link:hover { gap: 10px; }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1/-1; text-align: center; padding: 80px 20px;
+      color: var(--color-gray);
+    }
+    .empty-state i { font-size: 3rem; margin-bottom: 16px; color: var(--color-border-light); display: block; }
+
+    @media (max-width: 990px) { .blog-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 650px) { .blog-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="header-nav">
+    <div class="logo-container">
+      <a href="index.html"><img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img"></a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="solutions.html" class="nav-link">Solutions</a></li>
+      <li><a href="astra.html" class="nav-link">Astra Suite</a></li>
+      <li><a href="blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="solutions.html#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <!-- Blog Hero -->
+  <section class="blog-hero">
+    <div class="container">
+      <span class="section-tag" style="color:var(--color-white);text-shadow:0 0 10px rgba(255,255,255,0.3);">Insights & Perspectives</span>
+      <h1>The Sanna Innovation Blog</h1>
+      <p>Expert insights, AI research, digital strategy, and technology deep-dives from our team of innovators.</p>
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-cat="all">All Posts</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Listing -->
+  <section class="section light-section">
+    <div class="container">
+      <div class="blog-grid" id="blog-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="sanna_logo_new_trans.png" alt="Sanna Logo" class="footer-logo"><p class="footer-tagline">Sanna Innovations — Delivering Reality...</p></div>
+        <div class="footer-col"><h4>Ecosystem</h4><ul class="footer-links"><li><a href="solutions.html">Tech Solutions</a></li><li><a href="astra.html">Astra AI Suite</a></li><li><a href="blog.html">Blog</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><div class="footer-contact-info"><div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>connect@sannainnovations.com</span></div></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Sanna Innovations. All Rights Reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script>
+    let currentCat = 'all';
+
+    function renderBlog(cat) {
+      const posts = SannaCMS.blogs.published();
+      const filtered = cat === 'all' ? posts : posts.filter(p => p.category === cat);
+      const grid = document.getElementById('blog-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-newspaper"></i><p>No posts in this category yet.</p></div>`;
+        return;
+      }
+      const icons = { 'Artificial Intelligence': '🤖', 'Technology': '💻', 'Digital Marketing': '📈', 'Cloud': '☁️', 'Innovation': '🔬' };
+      grid.innerHTML = filtered.map(p => `
+        <article class="blog-card animate-in">
+          <div class="blog-cover">
+            ${p.coverImage ? `<img src="${p.coverImage}" alt="${p.title}" loading="lazy">` : `<div class="blog-cover-placeholder">${icons[p.category] || '📝'}</div>`}
+            ${p.category ? `<span class="blog-cat-badge">${p.category}</span>` : ''}
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fa-regular fa-calendar"></i> ${new Date(p.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>
+              ${p.author ? `<span><i class="fa-regular fa-user"></i> ${p.author}</span>` : ''}
+            </div>
+            <h2 class="blog-card-title">${p.title}</h2>
+            <p class="blog-card-excerpt">${p.excerpt}</p>
+            <a href="blog-post.html?slug=${encodeURIComponent(p.slug)}" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>`).join('');
+    }
+
+    function buildFilters() {
+      const bar = document.getElementById('filter-bar');
+      const cats = SannaCMS.blogs.categories();
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.textContent = cat;
+        btn.dataset.cat = cat;
+        btn.addEventListener('click', () => {
+          currentCat = cat;
+          bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+          renderBlog(cat);
+        });
+        bar.appendChild(btn);
+      });
+      bar.querySelector('[data-cat="all"]').addEventListener('click', () => {
+        currentCat = 'all';
+        bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+        renderBlog('all');
+      });
+    }
+
+    buildFilters();
+    renderBlog('all');
+  </script>
+</body>
+</html>
